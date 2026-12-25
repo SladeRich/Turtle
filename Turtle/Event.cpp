@@ -122,6 +122,12 @@ bool TurtleServer::IsWaitingEvent()
 		return false;
 	}
 
+	if (sQuit) {
+		// New connection must have been established, so ensure synchronization is realigned
+		update_serial = recieved_update_serial;
+		sQuit = false;
+	}
+
 	if(s.GetCount() == 0)
 		return sEventQueue.GetCount();
 	

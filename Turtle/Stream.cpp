@@ -88,7 +88,7 @@ void TurtleServer::Flush()
 	if(!sTurtleStream.hasdata || websocket.IsClosed())
 		return;
 
-	websocket.SendBinary(ZCompress(String(DISABLESENDING, 1))); // Do not send events until data transfered and processed
+	websocket.SendBinary(ZCompress(String(DISABLESENDING, 1))); // Do not send events until data transferred and processed
 	int64 x = ++update_serial;
 	if(IsNull(serial_time0)) {
 		serial_time0 = msecs();
